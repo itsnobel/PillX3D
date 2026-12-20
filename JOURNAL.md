@@ -6,7 +6,7 @@
 > [!NOTE]
 > This devlog is mirrored from [Half Life](https://halflife.hackclub.com) ([open the project](https://halflife.hackclub.com/projects/a53qlx56hls3a9klva34rboz)). Editing it here will not change the platform's copy, and the next sync overwrites this file.
 
-> PicoX3d is a custom made 3D printer that uses raspberry Pi Pico for controlling. It is a cost efficient 3 axis 3d printer that uses total 4 stepper motors for control and 300x300x300 mm cube printing volume. Despite having only 3 motors for axial control, it is a high speed 3D printer with pinpoint accuracy. This project will only contain The CAD model and the pcb design and focus on making PCb design only. Means this the mainboard making of this printer..
+> The pillX3d is a small and affordable STM32F411CEU6 (Black Pill) based multi-function motion control board which can be used to control both 3D printers and pen plotters (or CNCs) and also an OnStep telescope mount. Five TMC2209  quiet stepper motor drivers (with single wire UART interface and MS1/MS2 settable) are combined with a 2.8” SPI touch screen and built-in microSD card (SD_CS) to form this board. A separate MP1584EN voltage regulator provides 5V from the 24V supply to power both the micro-controller and touch-screen. Board protection is provided by a blade fuse (FH2) and Schottky diodes to prevent back-feeding and by TVS diodes (for bi-directional protection) on each of the drivers’ VM lines. Thermistors and probes are also protected by line clamping to provide further protection when operating.
 
 | Week | Tier | Hours logged | Entries |
 | --- | --- | --- | --- |
