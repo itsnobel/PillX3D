@@ -23,7 +23,7 @@
 7. [2026-12-14: In this session i reviced the old schematic. it wasnt able to repair, so i searched for new. I looked ointo other's schematic and found some new things. instead of use RP2050, i'' use STM 32 thats cal](#2026-12-14-in-this-session-i-reviced-the-old-schematic-it-wa)
 8. [2026-12-14: I researched about the TMC2209 V2.0 Stepper Motor Driver Module if i am missing anything. I rechecked the schematic and the pin config of that one. It maches. i really thought i have chosen the wrong](#2026-12-14-i-researched-about-the-tmc2209-v20-stepper-motor-)
 9. [2026-12-14: In this session, i finished the Schematic up. here are some steps.](#2026-12-14-in-this-session-i-finished-the-schematic-up-here-)
-10. [2026-12-14: After finishing the PCB design, it is the final look-](#2026-12-14-after-finishing-the-pcb-design-it-is-the-final-lo)
+10. [2026-12-14: (It is a edit of session after submission. It almost took 10 hours, but  cant enter it. So please kindly do not cut my remaining hours or i wil cry🥺🥺. I worked really hard as you can see by what i h](#2026-12-14-it-is-a-edit-of-session-after-submission-it-almos)
 
 ## Design
 
@@ -243,11 +243,13 @@ there are still some works are left, but I have a few time to submit. I worked 1
 
 [Timelapse](https://lookout.hackclub.com/api/media/9cc874a6-9144-481f-8366-df40e4aaa886/video.mp4)
 
-### 2026-12-14: After finishing the PCB design, it is the final look-
+### 2026-12-14: (It is a edit of session after submission. It almost took 10 hours, but  cant enter it. So please kindly do not cut my remaining hours or i wil cry🥺🥺. I worked really hard as you can see by what i h
 
 **3.2h**
 
-After finishing the PCB design, it is the final look-
+(It is a edit of session after submission. It almost took 10 hours, but  cant enter it. So please kindly do not cut my remaining hours or i wil cry🥺🥺. I worked really hard as you can see by what i have made. please dont cut hoursss😭😭😭)
+
+After finishing the test routing in  PCB design, it is the look-
 2D view(frontside)-
 
 ![image](https://halflife.hackclub-assets.com/sessions/kLADEc5sK2Fovm0wktiefGOUmtv4XzPH/753217958d7846d02cc11b09d5429f0ef6a34e04e73bd6bfbb827143a664fe4a.png)
@@ -264,4 +266,87 @@ In 3D view-
 
 ![image](https://halflife.hackclub-assets.com/sessions/kLADEc5sK2Fovm0wktiefGOUmtv4XzPH/c60bc5f48a6da2f771ea3870dfd9903269fe98bb35dc0a55a7a15578d4ac8d8c.png)
 
-in this session, I wide every track where it needs, Added silk lebel to all components so that it become easy to put them on board. It takes a lot of time every thime. Also changed some PCB layout that took lot of space. Then I have to write the firmware again. I'll use Ai to write it, still it takes a lot because I have to check every portion if it is correct or not. Then i can Finish this PCB. I think the PCB looks really cool, I faced A lot of chalenge making this and this will be worth it to use as it has a lot of features,
+Then I set every routing rules according to what it needs so that I can route properly.
+
+![image](https://halflife.hackclub-assets.com/sessions/kLADEc5sK2Fovm0wktiefGOUmtv4XzPH/15d4d5a71f1703e2121fcd0e1f4a5349ec40af6ab0bdd6a18bb457cb6693e49e.png)
+
+![image](https://halflife.hackclub-assets.com/sessions/kLADEc5sK2Fovm0wktiefGOUmtv4XzPH/2ef605e145ae6ac58c39d0a688c85027e258b411652751b6806c7f8cbaf4f66f.png)
+
+then I test routed several times if it runs properrly.
+
+![Screenshot 2026-12-17 131059](https://halflife.hackclub-assets.com/sessions/kLADEc5sK2Fovm0wktiefGOUmtv4XzPH/fb3455c8dd79efa22bcdaa8cd7bb8f389f5373ecc59c723d4929eea6301aaae3.png)
+
+![Screenshot 2026-12-17 233403](https://halflife.hackclub-assets.com/sessions/kLADEc5sK2Fovm0wktiefGOUmtv4XzPH/dd906fe470e539d04359c4e79a5acbeac3a67f8e5a8a3b4204c55ac6da54ff7a.png)
+
+this route is complete, but I forgot to widen the +5v line.
+
+![Screenshot 2026-12-17 140059](https://halflife.hackclub-assets.com/sessions/kLADEc5sK2Fovm0wktiefGOUmtv4XzPH/1db7bc91b0cc25af868959971de4965117e0394936f8a4f20509c62be4d27894.png)
+
+Even the auto route took too much time to respond. but it had some errors. I widen the vin line to 2.5 mm, but it dont need to be 2.5 mm in each line. so i copied the vin track by routing that by miself. then when i went to route the whole thing with new setting and arrengement, I clicked to skip routed net. this i how I successfully routed correctly for the first time. But some DRC errors were still there. i corrected them. 
+that looked like this after successful route
+
+![Screenshot 2026-12-21 031443](https://halflife.hackclub-assets.com/sessions/kLADEc5sK2Fovm0wktiefGOUmtv4XzPH/1f10ce75668c4e9f1ba3da8ae5177adedbc2aa953667d03f9e5b5d4ddedc2959.png)
+
+then comes copper ground. 
+intentionally made the ground wires .25 mm wide, this would cause a lot of heat while running. So copper ground is a must. i Tried copper the ground in various way with upgrade each time.
+
+Thats looks kinda this-
+
+![Screenshot 2026-12-17 131605](https://halflife.hackclub-assets.com/sessions/kLADEc5sK2Fovm0wktiefGOUmtv4XzPH/bb78cde1098014afb8382d871ee8eba064d02ed575aad1c19df7fbdb69386749.png)
+
+Then this-
+
+![Screenshot 2026-12-21 031542](https://halflife.hackclub-assets.com/sessions/kLADEc5sK2Fovm0wktiefGOUmtv4XzPH/ce9715d0a449db282a3ec820e0f27d6b557dbb5e21c1989918382b7077ba0e3e.png)
+Then this-
+
+![Screenshot 2026-12-21 031510](https://halflife.hackclub-assets.com/sessions/kLADEc5sK2Fovm0wktiefGOUmtv4XzPH/0b85e121ad9bd33472b5d5c2a750316a59fbe80c06d2fb06703323a38653709c.png)
+
+Then the bopard had final look.
+2D view front
+
+![Screenshot 2026-12-21 031715](https://halflife.hackclub-assets.com/sessions/kLADEc5sK2Fovm0wktiefGOUmtv4XzPH/13251776f5db55e4c94c422e7589ef1dfbe850f092bf2c47d908590980740b7d.png)
+
+2D view back-
+
+![Screenshot 2026-12-21 031743](https://halflife.hackclub-assets.com/sessions/kLADEc5sK2Fovm0wktiefGOUmtv4XzPH/dc01dc64f8f426fdcf07d57f7ab0f093d82663fbd4ab98d19c365f989352986e.png)
+
+After submission, I got the errors that the connection of D11 is incorrect. it was true. So i fixed that without unrouting he whole system. i brought closer the D11 to CN1. And rerouted the wrong wire.
+
+![image](https://halflife.hackclub-assets.com/sessions/kLADEc5sK2Fovm0wktiefGOUmtv4XzPH/dda6fab4c023fa9144fccbce8f7c6f1bee1369cb997cc9352dfcca1db5591dbf.png)
+
+![image](https://halflife.hackclub-assets.com/sessions/kLADEc5sK2Fovm0wktiefGOUmtv4XzPH/80bb7d4a308a17fa884ec792ecffc6fd48d165d1f5ce441c14e2c7113a0b7838.png)
+then i pressed shift + B for copper ground relocation.
+then I fixed the 2nd error, urat wiring. i wired every urat to TX2(Pa2). and for U5 I kept RX2(PA3). but it was wrong. the U1-4 urat supposed to connect to RX2 nad RX2+--1k Ohm ---TX2(same Urat as i located every stepper deivers(00, 01, 01, 11) by GND and VCCso that every driver can differ). So the U5's Urat was emptY, I cant help use the Urat, so i pulled down that by 10k ohm and it was necessary.
+
+![image](https://halflife.hackclub-assets.com/sessions/kLADEc5sK2Fovm0wktiefGOUmtv4XzPH/8bf5dd466f77c03ee0334bdf4215c346b5d1fe83cd6c53104e908be5ab970908.png)
+
+![image](https://halflife.hackclub-assets.com/sessions/kLADEc5sK2Fovm0wktiefGOUmtv4XzPH/38dbd0713670b42e5b5df3065183d209e2ad44ba94b1dc7c57344a21fa1655c9.png)
+
+![image](https://halflife.hackclub-assets.com/sessions/kLADEc5sK2Fovm0wktiefGOUmtv4XzPH/d2fc9c0d0a4eae8c85b4ea799a62140c5efe575e5b11c3ffc338b9a2304d41c5.png)
+
+In the PCB section, I did the same work like previous. I wired everything I changed manually. this took lot time as you know every wire is routed already. I just connected the TX2 line to RX2 and connected RX2 to TX2 through 1k ohm resistor sitting middle of the place of black pill. 
+
+![image](https://halflife.hackclub-assets.com/sessions/kLADEc5sK2Fovm0wktiefGOUmtv4XzPH/c5675eb84c82e65ec2f45dcf92c87bef436199fe488ceed8842254c1bc25a74f.png)
+
+![image](https://halflife.hackclub-assets.com/sessions/kLADEc5sK2Fovm0wktiefGOUmtv4XzPH/af86fd4245ffbdc9223bb4647ea00a9573ebdeff4c2731a3d5c041577977a9c6.png)
+
+![image](https://halflife.hackclub-assets.com/sessions/kLADEc5sK2Fovm0wktiefGOUmtv4XzPH/de957afb2187372821af0a60687bc162a3c9f653d573e6a638f395d3b4110551.png)
+
+Then I had a idea of adding a exra header for Stepper. in this way i can run 2 stepper at once(if load is low) if I need. I removed the prev ious footprint(that was taking a lot of space) and added the thin one(thin footprint). 
+
+![image](https://halflife.hackclub-assets.com/sessions/kLADEc5sK2Fovm0wktiefGOUmtv4XzPH/b5726e8035e0d874a038de826c6a4be1ec5094144951b3c0f66021a09a67d3fe.png)
+now, the final look-
+
+![image](https://halflife.hackclub-assets.com/sessions/kLADEc5sK2Fovm0wktiefGOUmtv4XzPH/259f360fd2d191af848e3e10b0ba3d19f07a6ed90a3719be607ac93ec7232543.png)
+
+![image](https://halflife.hackclub-assets.com/sessions/kLADEc5sK2Fovm0wktiefGOUmtv4XzPH/4cdde7f660cab0bd79e0636c1a8a3c7045d030a85a3f4489b3619f4faae1608c.png)
+
+![image](https://halflife.hackclub-assets.com/sessions/kLADEc5sK2Fovm0wktiefGOUmtv4XzPH/512ac9bcbb43a7e28ee18b9971dd281bac5e84a6132a091296366a6cf3c8c9a8.png)
+
+3d View-
+
+![image](https://halflife.hackclub-assets.com/sessions/kLADEc5sK2Fovm0wktiefGOUmtv4XzPH/01dc2ce1308707a3e643f9d7dd2e0ff5b775d3e6781b44184d68ab7acc05fa73.png)
+
+![image](https://halflife.hackclub-assets.com/sessions/kLADEc5sK2Fovm0wktiefGOUmtv4XzPH/66b3fd2a0b8ff53755e7d8adc5669e782b41008a4362e2b6ce10d92a981643eb.png)
+
+And It is perfect rn ig.
