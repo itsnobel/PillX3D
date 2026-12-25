@@ -83,6 +83,8 @@ The bed like printed plastic will move back and forth(by smooth rods and linear 
 ### Step 2
 I will draw the full base and add the Z axis. Then The Y and Z axis will move properly and the Z probe will work finely. For the Z axis I will use threaded rod that will move the Z axis up and down with proper power.
 <img width="951" height="824" alt="image" src="https://github.com/user-attachments/assets/a8f93628-af56-407a-b38d-66d448205cbe" />
+<img width="776" height="846" alt="image" src="https://github.com/user-attachments/assets/bce0e313-a621-45e0-b786-33ea735ade64" />
+
 The weight balance should be perfect. Thats why I kept the stepper motor on the other side of the rod. This change may balance the whole system when x axis would be added.
 
 ### Step 3
