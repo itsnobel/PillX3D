@@ -101,7 +101,9 @@ I will add the X axis if it remained at proper weight balance, otherwise I have 
 Then 3 axial stepper motors will be run at the same time locating various points of build volume. the print volume is expected uptp 280X280X280 mm^3
 ### step 4 Extruder and Bed Setup:
 This is the final tasks if everything remain right. 
-https://halflife.hackclub-assets.com/sessions/kLADEc5sK2Fovm0wktiefGOUmtv4XzPH/54e064a1b09cac31f626b1785c298635cf8a8bf88a2c123cb700a150b2afcd70.png
+
+<img width="975" height="710" alt="image" src="https://github.com/user-attachments/assets/b490af03-0567-4f69-81f2-bca4805c16df" />
+
 
 I believe I have to change the cad files too much that the original file would not stand a change. Thats why I didnt ended the CAD project. Those need modification over time and tries. So This single project cant hold the whole thing in single half life project.
 
