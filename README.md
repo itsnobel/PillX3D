@@ -1,106 +1,111 @@
 # PillX3D
 
-A single-board 24V motion controller built around the **STM32F411CEU6 (Black Pill)**. I designed this to cover three different builds without having to spin three separate PCBs: a 3D printer, a pen plotter / light CNC, and an OnStep telescope mount.
+The pillX3d is a compact, affordable motion control board built around an STM32F411CEU6 (Black Pill) microcontroller, designed to run 3D printers, pen plotters, CNC machines, and OnStep telescope mounts. It supports five quiet TMC2209 stepper motor drivers (4 of them via UART), a 2.8” SPI touchscreen, and a built-in microSD card slot, powered by a dedicated voltage regulator  (24V input to 5V) for the microcontroller and display. T the board is equipped with a main fuse, back-feed prevention diodes, surge protection on the motor power lines, and clamped thermistor and probe inputs. Main purpose of this is to make a affordable and custom 3D printer.
 
-It's a 2-layer board meant to be easy to fabricate locally (Walton PCB, JLCPCB, etc.) and hand-solder at home. No 220V AC touches the PCB—if you want an AC heated bed, the board just outputs a 24V DC control signal to an external SSR.
+It's a 2-layer board meant to be easy to fabricate locally (Walton PCB) and hand-solder at home. No 220V AC touches the PCB—if you want an AC heated bed, the board just outputs a 24V DC control signal to an external SSR.
 
 ---
 
 ## What's on the board
 
-- **MCU:** STM32F411CEU6 (Black Pill) on female/male headers
-- **Drivers:** 5× TMC2209 (X, Y, Z, E0, E1) on single-wire UART (`TX2`/`RX2`) with hardware `MS1`/`MS2` addressing
-  - Sensorless homing (`DIAG`) kept on **X** (`PC14`) and **Y** (`PC15`)
-  - Z-axis `DIAG` left unconnected on purpose
-- **Display & Storage:** 2.8" SPI Touch TFT (`320x240`) with onboard SD card slot (`SD_CS` on `PA7`)
-- **Power:** 24V SMPS input (`DC1` / XT30PW-M) → `FH2` blade fuse → `D3` reverse-polarity Schottky (`MBR1645`) → `MP1584EN` buck module for `+5V`
-- **Outputs (3× Isolated MOSFETs):**
-  - `CN4` (`J_HOTEND`): 24V hotend heater (use a heavy screw terminal like `KF301-2P` / `HT5.08-2P`)
+- MCU: It would be blackpill(as it has wnough GPIO pins and processing power for my board)
+- Drivers: 5× TMC2209 (X, Y, Z, E0, E1) silent stepper drivers. 4 of them shared by same URAT wire and the last stepper motor works standalone.
+  -Sensorless homing for X and Y
+  -Shared Z probe system for Z axix
+- Display & Storage: 2.8" SPI Touch TFT (`320x240`) with onboard SD card slot (`SD_CS` on `PA7`)
+- Power: 24V DC input via fuse and safety diodes. Modules get power from MP1584EN Buck Converter Module (5V Reg).
+- Efficiency: Can handle 10 stepper motors. Each driver has twice output for stepper motors, if same stepper motor with same rotation needed, it can provide it.
+- Outputs (3× Isolated MOSFETs):
+  - `CN4` (`J_HOTEND`): 24V hotend heater
   - `CN3` (`J_FAN`): Part cooling fan
   - `CN5` (`J_BED_OUT`): 24V DC trigger output for an external `SSR-40DA` (to switch a separate 220V AC bed)
-  - All three channels use `PC817C` optocouplers, `AOD4184A` N-FETs, `12V` Zener gate clamps, and `SS310Q` flyback diodes
-- **Thermistors:** `CN1` (`TEMP_E0` / `PA5`) and `CN2` (`TEMP_BED` / `PA4`), each with `4.7kΩ` pull-up to `3.3V`, `100Ω` series resistor, `100nF` filter cap, and `1N5819` clamp diode
-- **Protection:** Bidirectional TVS diodes (`D17–D21`) on every driver's `VM` rail
+- Thermistors: `CN1` (`TEMP_E0` / `PA5`) and `CN2` (`TEMP_BED` / `PA4`)
+- Protection: Diodes, capacitors and Fuse
+- Specialty: Can connect to a different microcontroller(for Wi-Fi) via shared z probe and work.
 
----
+### More features:
 
-## The shared `PA9`/`PA10` pins
-
-To avoid wasting pins, `PA9` (`ESP_TX_ZPWM`) and `PA10` (`ESP_RX_ZIN`) pull double duty:
-- **Telescope mode (`U11`):** 3.3V isolated UART header (TX, RX, GND) for plugging in an external ESP32-S3 companion board.
-- **3D Printer / Plotter mode (`U16` / `J_ZPROBE`):** 5V power, GND, probe input (clamped via `D13` `1N5819`), and PWM out for a BLTouch / servo pen lift.
-
-Just plug into whichever header you need for that session.
+- Multi-Machine Versatility on One PCB: Built to run as a 3D printer, a pen plotter/CNC, or an OnStep astronomical telescope mount controller without swapping boards.
+- No Mains AC on the PCB: By outputting a low-voltage 24V trigger signal (CN5) to an external SSR-40DA, dangerous 220V AC heated-bed wiring stays completely off the board.
+- Graphics: The firmware will being up modern graphics system via TFT dislay.
 
 ---
 
 ## Images
 
-Schematic:
+### Schematic:
 
-<img width="3750" height="3254" alt="Schematic_StepSTM_2026-12-15" src="https://github.com/user-attachments/assets/30bbdb51-fe19-4473-b697-f21ebe42bb72" />
+<img width="3750" height="2879" alt="Schematic_PillX3d_2026-12-15" src="https://github.com/user-attachments/assets/8c956783-d241-4ad2-9061-7f03a7b599b3" />
 
-PCB:
+
+
+### PCB:
   routed:  
-  <img width="1101" height="726" alt="image" src="https://github.com/user-attachments/assets/1a1e8dcc-1015-4250-b339-a348c1339729" />
+  <img width="1108" height="702" alt="image" src="https://github.com/user-attachments/assets/e3ca6128-9a12-47e5-8a29-7b4861519904" />
+
   Toplayer
-  <img width="1097" height="744" alt="image" src="https://github.com/user-attachments/assets/ce931e3b-49a8-476f-a9de-6428124e9cdf" />
+  <img width="1267" height="828" alt="PCB_PCB_PillX3D_2026-12-25 (1)" src="https://github.com/user-attachments/assets/2a8de8d2-7769-43a4-8744-3419f4b7523e" />
+
   Bottom layer:
-  <img width="1064" height="740" alt="image" src="https://github.com/user-attachments/assets/198663df-2bdc-4665-bbfa-5a80f88b2b6e" />
+  <img width="1267" height="828" alt="PCB_PCB_PillX3D_2026-12-25 (2)" src="https://github.com/user-attachments/assets/c5e20ab5-4ffb-4ca6-8ee3-e8b4cc92e237" />
+  Both layer:
+  <img width="1267" height="828" alt="PCB_PCB_PillX3D_2026-12-25" src="https://github.com/user-attachments/assets/6e003538-194d-4b89-919d-4f3a10926912" />
+
 
 Top side:
-<img width="1040" height="748" alt="image" src="https://github.com/user-attachments/assets/e42baca9-61aa-4819-aeb1-d000eed51e28" />
+
+  <img width="1093" height="710" alt="image" src="https://github.com/user-attachments/assets/de534e7f-9906-41ef-b369-3efd163ffd9b" />
+
 Bottom Side:
-<img width="1112" height="746" alt="image" src="https://github.com/user-attachments/assets/611367b0-b7d5-42bc-8e1e-d3d3d0eea983" />
+
+  <img width="1079" height="706" alt="image" src="https://github.com/user-attachments/assets/70700f8c-d39e-4bcc-8be8-c7f29e0c89ed" />
+
+
+### Credits:
+
+Based on MaxSTM3.6 by hdutton (CC-BY-NC-SA 3.0) which was modified by Gammastellapasta. Gammastellapasta's schematic for this project schematic. 30% of the schematic matches to the original model. 
+Original project link:
+https://oshwlab.com/gammastellapasta/project_rwiatxym
+
+## 3D printer CAD:
+
+The main purpose of this board to make and use the controller properly. Its initial project would be to make a Actual 3D printer by this 3D printer controller mainboard. In Half life project I will build just the mainboard. After a successful test, I will make the first prototypes using the CAD models I submitted to half life. 
+
+First prototype has several steps.
+
+### Step 1
+Firstly I will make the base of the 3d printer and add a stepper motor. Thats the Y axis. 
+<img width="765" height="704" alt="image" src="https://github.com/user-attachments/assets/5a98ddac-e369-4154-8b7a-6cda9c03b055" />
+<img width="1077" height="591" alt="image" src="https://github.com/user-attachments/assets/cfcf4ed3-63cb-4d4c-98a4-f7efdd80e351" />
+
+The bed like printed plastic will move back and forth(by smooth rods and linear bearings) and the homing feature of stepper driver will work properly. 
+
+### Step 2
+I will draw the full base and add the Z axis. Then The Y and Z axis will move properly and the Z probe will work finely. For the Z axis I will use threaded rod that will move the Z axis up and down with proper power.
+<img width="951" height="824" alt="image" src="https://github.com/user-attachments/assets/a8f93628-af56-407a-b38d-66d448205cbe" />
+The weight balance should be perfect. Thats why I kept the stepper motor on the other side of the rod. This change may balance the whole system when x axis would be added.
+
+### Step 3
+I will add the X axis if it remained at proper weight balance, otherwise I have to design a new version. It will look like this after adding the X axis.-
+
+<img width="1031" height="844" alt="image" src="https://github.com/user-attachments/assets/374fcc84-f12c-4cc7-8ad0-f683abff7ef2" />
+<img width="979" height="796" alt="image" src="https://github.com/user-attachments/assets/a33c86c2-eeeb-409e-afdd-c1998d1eabed" />
+
+
+Then 3 axial stepper motors will be run at the same time locating various points of build volume. the print volume is expected uptp 280X280X280 mm^3
+### step 4 Extruder and Bed Setup:
+This is the final tasks if everything remain right. 
+https://halflife.hackclub-assets.com/sessions/kLADEc5sK2Fovm0wktiefGOUmtv4XzPH/54e064a1b09cac31f626b1785c298635cf8a8bf88a2c123cb700a150b2afcd70.png
+
+I believe I have to change the cad files too much that the original file would not stand a change. Thats why I didnt ended the CAD project. Those need modification over time and tries. So This single project cant hold the whole thing in single half life project.
 
 
 
 
 
 
-## Pinout Quick Reference
 
-| Function | Net / Label | STM32 Pin | Notes |
-| :--- | :--- | :--- | :--- |
-| Stepper UART | `TX2` / `RX2` | `PA2` / `PA3` | TMC2209 single-wire UART |
-| X / Y DIAG | `X_DIAG` / `Y_DIAG` | `PC14` / `PC15` | Sensorless homing |
-| Hotend PWM | `HOTEND_PWM` | `PA8` | `U12` + `Q1` → `CN4` |
-| Fan PWM | `FAN_PWM` | `PB0` | `U13` + `Q3` → `CN3` |
-| Bed SSR PWM | `BED_PWM` | `PB2` | `U14` + `Q4` → `CN5` (keep `10kΩ` pull-down for `BOOT1`) |
-| Hotend Temp | `TEMP_E0` | `PA5` | `CN1` |
-| Bed Temp | `TEMP_BED` | `PA4` | `CN2` |
-| SD Card CS | `SD_CS` | `PA7` | TFT onboard SD slot |
-| Dual UART / Probe | `ESP_TX_ZPWM` / `ESP_RX_ZIN` | `PA9` / `PA10` | Shared between `U11` & `U16` |
 
----
-
-## PCB & Fabrication Notes
-
-These are the rules I used in EasyEDA (2-layer, 1oz copper) for Walton PCB:
-
-- **Clearance:** `0.20 mm` (default) / `0.30 mm` on `VIN`
-- **Track Widths:**
-  - Default (GPIOs, SPI, UART, ADC): `0.25 mm`
-  - `+5V` / `VCC` (`3.3V`): `0.70 mm`
-  - `VM` & switched outputs (`HOTEND_OUT-`, `FAN_OUT-`, `BED_OUT-`): `1.50 mm`
-  - `VIN` / `24V`: `2.50 mm`
-- **Ground:** Copper pour on both layers, stitched with vias
-
-**Before ordering:**
-- Make sure `D7`, `D8`, `D9` (`SS310Q` flyback diodes) have their **cathode (banded end) on `Vin`** and anode on `OUT-`.
-- Use a beefy screw terminal for `CN4` (`J_HOTEND`). Don't run hotend heater current through a standard `XH2.54` header.
-- Set `Track Length (max)` to `0` (disabled) in EasyEDA DRC rules so it doesn't throw bogus length errors.
-
----
-
-## AC Heated Bed Warning
-
-This PCB is strictly **low-voltage DC**. If you hook up a 220V AC silicone bed heater:
-1. Run the AC live wire through an external **SSR-40DA** triggered by `CN5` (`J_BED_OUT`).
-2. Put a **135°C thermal fuse** in series with the heater pad.
-3. Bolt mains **Earth** directly to the aluminum bed plate.
-
----
 
 
 
