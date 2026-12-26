@@ -8,7 +8,7 @@ It's a 2-layer board meant to be easy to fabricate locally (Walton PCB) and hand
 
 ## What's on the board
 
-- MCU: It would be blackpill(as it has wnough GPIO pins and processing power for my board)
+- MCU: It would be blackpill(as it has wnough GPIO pins and processing power for my board)[After removing 32.768 kHz LSE crystal]
 - Drivers: 5× TMC2209 (X, Y, Z, E0, E1) silent stepper drivers. 4 of them shared by same URAT wire and the last stepper motor works standalone.
   -Sensorless homing for X and Y
   -Shared Z probe system for Z axix
